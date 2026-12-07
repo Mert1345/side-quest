@@ -578,16 +578,6 @@ h1, h2, h3 {
   color: var(--accent);
 }
 
-/* A newly added comment glows blue for a moment */
-.reply.new {
-  animation: new-comment 2s ease;
-}
-
-@keyframes new-comment {
-  from { background: rgba(107, 139, 255, 0.3); }
-  to   { background: rgba(255, 255, 255, 0.03); }
-}
-
 /* ---------- 9) Forms ---------- */
 .form-box {
   padding: 32px;

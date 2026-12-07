@@ -248,8 +248,8 @@
       <div class="form-box">
         <p class="eyebrow">Join in</p>
         <h2>Comment on a thread</h2>
-        <!-- The submitted comment is added to the selected game's thread (js/comments.js). -->
-        <form class="form" id="comment-form">
+        <!-- Pure HTML form: a static site has no server, so comments are not saved. -->
+        <form class="form" id="comment-form" action="#write">
           <div class="form-row">
             <label>
               Your username
@@ -272,7 +272,7 @@
             <textarea name="message" rows="5" placeholder="Write your tip or idea…" maxlength="500" required></textarea>
           </label>
           <button class="button filled" type="submit">Post</button>
-          <p class="form-note">Your comment is added under the thread you selected.</p>
+          <p class="form-note">Demo form: this is a static HTML/CSS site with no server, so comments are not saved.</p>
         </form>
       </div>
     </section>
@@ -285,6 +285,5 @@
     <p class="small">Game titles and images belong to their owners.</p>
   </footer>
 
-  <script src="js/comments.js"></script>
 </body>
 </html>
