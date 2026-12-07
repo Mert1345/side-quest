@@ -1,0 +1,862 @@
+/* =========================================================
+   Side Quest — Shared stylesheet (all pages)
+   Structure: 1) Colors and fonts  2) Base  3) Header
+              4) Hero  5) Sections and cards  6) Call to action + footer
+              7-10) Inner pages: page header, community, forms, contact
+              11) Responsive
+   ========================================================= */
+
+/* ---------- 1) Colors and fonts (CSS variables) ---------- */
+:root {
+  --bg: #0c0f1e;           /* page background: dark navy */
+  --panel: #141a31;        /* card background */
+  --line: #262e52;         /* thin borders */
+  --text: #eef0fa;         /* main text color */
+  --muted: #98a0c2;        /* secondary text */
+  --accent: #6b8bff;       /* bright blue: links and badges */
+  --accent-dark: #2743c7;  /* button fill */
+  --heading-font: "Bricolage Grotesque", "Arial Black", sans-serif;
+  --body-font: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --max-width: 1240px;     /* maximum content width */
+  --radius: 16px;
+}
+
+/* ---------- 2) Base ---------- */
+* {
+  box-sizing: border-box;   /* include padding in the width */
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;  /* smooth scroll when "Watch trailer" is clicked */
+}
+
+body {
+  background-color: var(--bg);
+  /* A purple-blue glow at the top gives the page depth */
+  background-image: radial-gradient(ellipse at 20% 0%, rgba(39, 67, 199, 0.35), transparent 55%),
+                    radial-gradient(ellipse at 90% 30%, rgba(140, 60, 200, 0.18), transparent 50%);
+  background-repeat: no-repeat;
+  color: var(--text);
+  font-family: var(--body-font);
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+h1, h2, h3 {
+  font-family: var(--heading-font);
+  line-height: 1.05;
+}
+
+/* ---------- 3) Header ---------- */
+.site-header {
+  position: sticky;          /* stays at the top while scrolling */
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 32px;
+  background: rgba(12, 15, 30, 0.8);
+  backdrop-filter: blur(16px);   /* frosted glass effect over the content behind */
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+  font-family: var(--heading-font);
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.site-header nav {
+  display: flex;
+  gap: 28px;
+}
+
+.site-header nav a {
+  color: var(--text);
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 6px 0;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.site-header nav a:hover,
+.site-header nav a.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+/* ---------- 4) Hero (GTA VI) ---------- */
+/* Two columns: text on the left, official artwork on the right */
+.hero {
+  max-width: var(--max-width);
+  margin: 32px auto 0;
+  padding: 32px;
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 40px;
+  align-items: center;
+  background: linear-gradient(135deg, rgba(39, 67, 199, 0.25), rgba(200, 60, 160, 0.18));
+  border: 1px solid var(--line);
+  border-radius: 24px;
+}
+
+.hero-image {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--radius);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.hero-content {
+  padding: 8px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 6px 14px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  color: #ffffff;
+  background: rgba(39, 67, 199, 0.45);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  margin: 18px 0 14px;
+  font-size: clamp(40px, 5.5vw, 76px);   /* the heading shrinks with the screen */
+  font-weight: 800;
+}
+
+.hero-text {
+  color: #c3c9e6;
+  font-size: 18px;
+}
+
+.facts {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin: 20px 0 28px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.facts strong {
+  color: var(--text);
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.button {
+  display: inline-block;
+  padding: 14px 28px;
+  border-radius: 999px;
+  font-weight: 600;
+  transition: transform 0.2s, background-color 0.2s;
+}
+
+.button:hover {
+  transform: translateY(-2px);   /* lifts slightly on hover */
+}
+
+.button.filled {
+  background: var(--accent-dark);
+  color: #ffffff;
+}
+
+.button.filled:hover {
+  background: #3554e0;
+}
+
+.button.outline {
+  border: 2px solid var(--text);
+  color: var(--text);
+}
+
+/* ---------- 5) Sections and cards ---------- */
+.section {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 80px 32px 0;
+}
+
+.section-header {
+  margin-bottom: 28px;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.section h2 {
+  margin-top: 6px;
+  font-size: clamp(32px, 5vw, 52px);
+  font-weight: 800;
+}
+
+/* Trailer: a video box that keeps the 16:9 ratio */
+.video-box {
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+
+.video-box iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.video-note {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* Card grid: as many columns as fit, each card at least 260px */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  border-color: var(--accent);
+  box-shadow: 0 0 28px rgba(107, 139, 255, 0.25);
+}
+
+.card img {
+  width: 100%;
+  aspect-ratio: 460 / 215;   /* ratio of Steam header images */
+  object-fit: cover;
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;                   /* equal-height cards, link stays at the bottom */
+  gap: 10px;
+  padding: 20px;
+}
+
+.tag {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.card h3 {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.card-body p {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.card .stat {
+  margin-top: auto;          /* pushes the number and link to the bottom */
+  color: var(--text);
+  font-family: var(--heading-font);
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.card .stat span {
+  display: block;
+  color: var(--muted);
+  font-family: var(--body-font);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.card-link {
+  font-weight: 600;
+}
+
+.card-link:hover {
+  text-decoration: underline;
+}
+
+/* ---------- 6) Call to action and footer ---------- */
+.cta {
+  max-width: var(--max-width);
+  margin: 96px auto 0;
+  padding: 56px 32px;
+  text-align: center;
+  background: linear-gradient(135deg, #182050, #2a1650);
+  border-radius: 24px;
+}
+
+.cta h2 {
+  font-size: clamp(30px, 4vw, 44px);
+  font-weight: 800;
+}
+
+.cta p {
+  margin: 12px 0 28px;
+  color: #c3c9e6;
+}
+
+.site-footer {
+  margin-top: 80px;
+  padding: 32px;
+  border-top: 1px solid var(--line);
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.site-footer .small {
+  max-width: 720px;
+  margin: 8px auto 0;
+  font-size: 12px;
+}
+
+/* ---------- 7) Inner pages: page header ---------- */
+.page-header {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 72px 32px 0;
+}
+
+.page-header h1 {
+  margin: 8px 0 16px;
+  font-size: clamp(48px, 7vw, 84px);
+  font-weight: 800;
+}
+
+.page-header > p:not(.eyebrow) {
+  max-width: 640px;
+  color: #c3c9e6;
+  font-size: 18px;
+}
+
+.stats {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.stats li {
+  padding: 10px 18px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+}
+
+.stats strong {
+  color: var(--text);
+  font-family: var(--heading-font);
+  font-size: 20px;
+}
+
+/* ---------- 8) Community: threads + sidebar ---------- */
+.community-layout {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 48px 32px 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;   /* threads on the left, 320px sidebar on the right */
+  gap: 32px;
+  align-items: start;
+}
+
+.threads {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.thread {
+  padding: 24px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  scroll-margin-top: 90px;       /* don't hide under the header (#thread-... links) */
+  transition: border-color 0.2s;
+}
+
+.thread:hover,
+.thread:target {                 /* :target = the thread whose #id is in the address bar */
+  border-color: var(--accent);
+}
+
+.thread-head {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.thread-meta {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.thread-meta strong {
+  color: var(--text);
+}
+
+.thread h2 {
+  margin-top: 4px;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.thread > p {
+  color: #c3c9e6;
+}
+
+/* Round letter avatar */
+.avatar {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;           /* centers the letter */
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.avatar.small {
+  width: 32px;
+  height: 32px;
+  font-size: 14px;
+}
+
+/* Avatar colors: each player has their own color */
+.avatar.pink { background: #c2417d; }
+.avatar.blue { background: #2743c7; }
+.avatar.green { background: #2f9e6b; }
+.avatar.orange { background: #d9822b; }
+.avatar.purple { background: #6b4bd6; }
+.avatar.red { background: #a23b3b; }
+.avatar.teal { background: #3a8fb7; }
+
+/* Replies: open/close without JS using <details> */
+.replies {
+  margin-top: 16px;
+}
+
+.replies summary {
+  width: fit-content;
+  cursor: pointer;
+  color: var(--accent);
+  font-weight: 600;
+  list-style: none;              /* hide the default triangle */
+}
+
+.replies summary::-webkit-details-marker {
+  display: none;
+}
+
+.replies summary::before {
+  content: "▸ ";
+}
+
+.replies[open] summary::before {
+  content: "▾ ";
+}
+
+.reply {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-top: 14px;
+  padding: 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 12px;
+}
+
+.reply p {
+  color: #c3c9e6;
+  font-size: 15px;
+}
+
+.reply strong {
+  display: block;
+  color: var(--text);
+  font-size: 14px;
+}
+
+.sidebar {
+  position: sticky;              /* stays on screen while scrolling */
+  top: 96px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.panel-box {
+  padding: 22px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.panel-box h2 {
+  margin-bottom: 12px;
+  font-size: 20px;
+}
+
+.panel-box ol {
+  padding-left: 20px;
+  color: #c3c9e6;
+  font-size: 15px;
+}
+
+.panel-box li + li {
+  margin-top: 6px;
+}
+
+.quick-links {
+  list-style: none;
+}
+
+.quick-links a {
+  display: block;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--text);
+}
+
+.quick-links a:hover {
+  color: var(--accent);
+}
+
+/* A newly added comment glows blue for a moment */
+.reply.new {
+  animation: new-comment 2s ease;
+}
+
+@keyframes new-comment {
+  from { background: rgba(107, 139, 255, 0.3); }
+  to   { background: rgba(255, 255, 255, 0.03); }
+}
+
+/* ---------- 9) Forms ---------- */
+.form-box {
+  padding: 32px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+}
+
+.form-box h2 {
+  margin: 6px 0 24px;
+  font-size: clamp(26px, 3.5vw, 36px);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.form label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.form input,
+.form select,
+.form textarea {
+  padding: 12px 14px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--text);
+  font: inherit;
+  font-weight: 400;
+  font-size: 16px;
+}
+
+.form input:focus,
+.form select:focus,
+.form textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(107, 139, 255, 0.25);
+}
+
+.form textarea {
+  resize: vertical;
+}
+
+.form button {
+  align-self: flex-start;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+}
+
+.form-note {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* ---------- 10) Contact: download list, cards, FAQ ---------- */
+.download-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+/* Each item is a small grid: image + info on top, full-width button below */
+.download-list li {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  align-items: center;
+  gap: 14px 16px;
+  padding: 16px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  transition: border-color 0.2s;
+}
+
+.download-list li:hover {
+  border-color: var(--accent);
+}
+
+.download-list img {
+  width: 112px;
+  aspect-ratio: 460 / 215;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.download-list h3 {
+  font-size: 18px;
+  line-height: 1.2;
+}
+
+.download-list p {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.download-list .button {
+  grid-column: 1 / -1;           /* spans both columns */
+  padding: 10px 16px;
+  font-size: 14px;
+  text-align: center;
+}
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.contact-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.contact-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: #c3c9e6;
+}
+
+a.contact-card:hover {
+  border-color: var(--accent);
+}
+
+.contact-card strong {
+  display: block;
+  color: var(--text);
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--accent-dark);
+  color: #ffffff;
+  font-size: 22px;
+}
+
+.faq {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.faq details {
+  padding: 18px 22px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.faq summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.faq details[open] summary {
+  margin-bottom: 10px;
+  color: var(--accent);
+}
+
+.faq p {
+  color: #c3c9e6;
+}
+
+/* ---------- 11) Responsive (last, so it overrides the rules above) ---------- */
+/* Tablet and below: single-column hero, image on top */
+@media (max-width: 960px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .hero-image {
+    order: -1;
+  }
+
+  .community-layout,
+  .contact-layout {
+    grid-template-columns: 1fr;   /* single column */
+  }
+
+  .sidebar {
+    position: static;
+  }
+}
+
+@media (max-width: 1280px) {
+  .hero,
+  .cta {
+    margin-left: 24px;
+    margin-right: 24px;
+  }
+}
+
+@media (max-width: 700px) {
+  .site-header {
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px 16px;
+  }
+
+  .site-header nav {
+    gap: 18px;
+  }
+
+  .site-header nav a {
+    font-size: 13px;
+  }
+
+  .hero,
+  .cta {
+    margin-left: 16px;
+    margin-right: 16px;
+  }
+
+  .hero {
+    padding: 20px;
+  }
+
+  .section {
+    padding: 56px 16px 0;
+  }
+
+  .page-header {
+    padding: 48px 16px 0;
+  }
+
+  .community-layout {
+    padding: 32px 16px 0;
+  }
+
+  .form-box {
+    padding: 22px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .download-list {
+    grid-template-columns: 1fr;
+  }
+}

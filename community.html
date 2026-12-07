@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Community — Side Quest</title>
+  <meta name="description" content="The Side Quest community page, where players ask each other questions and share tips and ideas.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700..800&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <a class="logo" href="index.html">
+      <img src="favicon.svg" alt="" width="32" height="32">
+      Side Quest
+    </a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="community.html" class="active">Community</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- PAGE HEADER -->
+    <section class="page-header">
+      <p class="eyebrow">From player to player</p>
+      <h1>Community</h1>
+      <p>
+        Stuck on a level, or have a tactic you want to share?
+        Here players ask questions and help each other with ideas in the comments.
+      </p>
+      <ul class="stats">
+        <li><strong>6</strong> active threads</li>
+        <li><strong>17</strong> comments</li>
+        <li><strong>7</strong> players</li>
+      </ul>
+    </section>
+
+    <!-- TWO COLUMNS: threads on the left, sidebar on the right -->
+    <div class="community-layout">
+
+      <!-- THREADS -->
+      <section class="threads" aria-label="Discussion threads">
+
+        <!-- Thread 1 -->
+        <article class="thread" id="thread-gta6">
+          <div class="thread-head">
+            <span class="avatar pink">M</span>
+            <div>
+              <p class="thread-meta"><strong>midnight_blue</strong> · GTA VI · 2 days ago</p>
+              <h2>Just started GTA VI. What should I watch out for in the first hours?</h2>
+            </div>
+          </div>
+          <p>
+            Should I focus on the story or explore the map first? I've never played
+            GTA before, so I'm open to any advice you have.
+          </p>
+          <details class="replies">
+            <summary>Show 4 comments</summary>
+            <div class="reply">
+              <span class="avatar small blue">C</span>
+              <p><strong>captain_lantern</strong> Don't rush the main story. Discovering side missions and hidden spots while exploring is the best part of the series.</p>
+            </div>
+            <div class="reply">
+              <span class="avatar small green">T</span>
+              <p><strong>turbo</strong> Turn on subtitles in the settings. The dialogue is full of hints about the characters, don't miss them.</p>
+            </div>
+            <div class="reply">
+              <span class="avatar small orange">S</span>
+              <p><strong>silent_step</strong> Don't forget to save. Always save before a long mission.</p>
+            </div>
+            <div class="reply">
+              <span class="avatar small pink">M</span>
+              <p><strong>midnight_blue</strong> Thanks! Tonight I'll explore the city first.</p>
+            </div>
+          </details>
+        </article>
+
+        <!-- Thread 2 -->
+        <article class="thread" id="thread-cs2">
+          <div class="thread-head">
+            <span class="avatar green">T</span>
+            <div>
+              <p class="thread-meta"><strong>turbo</strong> · Counter-Strike 2 · 3 days ago</p>
+              <h2>I just can't figure out the economy in CS2</h2>
+            </div>
+          </div>
+          <p>
+            My teammates say "eco this round," but I never know when to buy and when
+            to save money. Is there a simple rule?
+          </p>
+          <details class="replies">
+            <summary>Show 3 comments</summary>
+            <div class="reply">
+              <span class="avatar small purple">R</span>
+              <p><strong>reflex</strong> The simplest rule: buy together, save together. One player on a full buy while four are stuck with pistols usually loses the round.</p>
+            </div>
+            <div class="reply">
+              <span class="avatar small blue">C</span>
+              <p><strong>captain_lantern</strong> You earn money on lost rounds too, and the amount grows with consecutive losses. So an eco round usually means a full buy next round.</p>
+            </div>
+            <div class="reply">
+              <span class="avatar small green">T</span>
+              <p><strong>turbo</strong> Makes a lot of sense, I'll buy at the same time as my team from now on.</p>
+            </div>
+          </details>
+        </article>
+
+        <!-- Thread 3 -->
+        <article class="thread" id="thread-sts2">
+          <div class="thread-head">
+            <span class="avatar orange">S</span>
+            <div>
+              <p class="thread-meta"><strong>silent_step</strong> · Slay the Spire 2 · 4 days ago</p>
+              <h2>My deck gets too big and I keep dying</h2>
+            </div>
+          </div>
+          <p>I take a card from every reward, but the further I get, the less often my strong cards show up.</p>
+          <details class="replies">
+            <summary>Show 3 comments</summary>
+            <div class="reply">
+              <span class="avatar small red">D</span>
+              <p><strong>deck_master</strong> You don't have to take every card; you can skip the reward. A small, focused deck draws its good cards more often.</p>
+            </div>
+            <div class="reply">
+              <span class="avatar small blue">C</span>
+              <p><strong>captain_lantern</strong> Remove weak starter cards from your deck whenever you can. That's just as important as adding new ones.</p>
+            </div>
+            <div class="reply">
+              <span class="avatar small orange">S</span>
+              <p><strong>silent_step</strong> Skipping the reward never crossed my mind, I'll try it.</p>
+            </div>
+          </details>
+        </article>
+
+        <!-- Thread 4 -->
+        <article class="thread" id="thread-repo">
+          <div class="thread-head">
+            <span class="avatar purple">R</span>
+            <div>
+              <p class="thread-meta"><strong>reflex</strong> · R.E.P.O. · 5 days ago</p>
+              <h2>Our friend group is looking for R.E.P.O. teammates</h2>
+            </div>
+          </div>
+          <p>We're looking for two people who play in the evenings and have a mic. Beginners welcome.</p>
+          <details class="replies">
+            <summary>Show 2 comments</summary>
+            <div class="reply">
+              <span class="avatar small teal">N</span>
+              <p><strong>night_owl</strong> I'm in! Be really careful when carrying items, their value drops every time they bump into something.</p>
+            </div>
+            <div class="reply">
+              <span class="avatar small purple">R</span>
+              <p><strong>reflex</strong> Great, write to us at the email address on the Contact page and we'll add you.</p>
+            </div>
+          </details>
+        </article>
+
+        <!-- Thread 5 -->
+        <article class="thread" id="thread-geometry">
+          <div class="thread-head">
+            <span class="avatar teal">N</span>
+            <div>
+              <p class="thread-meta"><strong>night_owl</strong> · Geometry Dash · 1 week ago</p>
+              <h2>How do you memorize a hard level?</h2>
+            </div>
+          </div>
+          <p>I die in the same spot hundreds of times, get frustrated and quit.</p>
+          <details class="replies">
+            <summary>Show 3 comments</summary>
+            <div class="reply">
+              <span class="avatar small green">T</span>
+              <p><strong>turbo</strong> Use practice mode. Place checkpoints and you can repeat the hard part on its own.</p>
+            </div>
+            <div class="reply">
+              <span class="avatar small pink">M</span>
+              <p><strong>midnight_blue</strong> Listen to the music. Most obstacles are placed on the beat, so memorizing the rhythm makes it easier.</p>
+            </div>
+            <div class="reply">
+              <span class="avatar small teal">N</span>
+              <p><strong>night_owl</strong> I'd never used practice mode, thanks!</p>
+            </div>
+          </details>
+        </article>
+
+        <!-- Thread 6 -->
+        <article class="thread" id="thread-dota">
+          <div class="thread-head">
+            <span class="avatar red">D</span>
+            <div>
+              <p class="thread-meta"><strong>deck_master</strong> · Dota 2 · 1 week ago</p>
+              <h2>Is it too late to start Dota 2?</h2>
+            </div>
+          </div>
+          <p>The game looks really complicated. Where should a beginner start?</p>
+          <details class="replies">
+            <summary>Show 2 comments</summary>
+            <div class="reply">
+              <span class="avatar small purple">R</span>
+              <p><strong>reflex</strong> It's never too late. Play a few simple heroes first, don't try to learn them all.</p>
+            </div>
+            <div class="reply">
+              <span class="avatar small blue">C</span>
+              <p><strong>captain_lantern</strong> Practice last hitting. It's the foundation of earning gold, and the rest of the game is built on it.</p>
+            </div>
+          </details>
+        </article>
+
+      </section>
+
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+
+        <div class="panel-box">
+          <h2>Community rules</h2>
+          <ol>
+            <li>Be respectful, don't belittle anyone.</li>
+            <li>If you post spoilers, say so in the title.</li>
+            <li>Check the threads before asking, the answer may already be there.</li>
+            <li>If you get help, help others too.</li>
+          </ol>
+        </div>
+
+        <div class="panel-box">
+          <h2>Go to thread</h2>
+          <ul class="quick-links">
+            <li><a href="#thread-gta6">GTA VI</a></li>
+            <li><a href="#thread-cs2">Counter-Strike 2</a></li>
+            <li><a href="#thread-sts2">Slay the Spire 2</a></li>
+            <li><a href="#thread-repo">R.E.P.O.</a></li>
+            <li><a href="#thread-geometry">Geometry Dash</a></li>
+            <li><a href="#thread-dota">Dota 2</a></li>
+          </ul>
+        </div>
+
+      </aside>
+    </div>
+
+    <!-- COMMENT FORM -->
+    <section class="section" id="write">
+      <div class="form-box">
+        <p class="eyebrow">Join in</p>
+        <h2>Comment on a thread</h2>
+        <!-- The submitted comment is added to the selected game's thread (js/comments.js). -->
+        <form class="form" id="comment-form">
+          <div class="form-row">
+            <label>
+              Your username
+              <input type="text" name="username" placeholder="e.g. night_owl" maxlength="30" required>
+            </label>
+            <label>
+              Which thread are you replying to?
+              <select name="thread">
+                <option value="thread-gta6">GTA VI</option>
+                <option value="thread-cs2">Counter-Strike 2</option>
+                <option value="thread-sts2">Slay the Spire 2</option>
+                <option value="thread-repo">R.E.P.O.</option>
+                <option value="thread-geometry">Geometry Dash</option>
+                <option value="thread-dota">Dota 2</option>
+              </select>
+            </label>
+          </div>
+          <label>
+            Your comment
+            <textarea name="message" rows="5" placeholder="Write your tip or idea…" maxlength="500" required></textarea>
+          </label>
+          <button class="button filled" type="submit">Post</button>
+          <p class="form-note">Your comment is added under the thread you selected.</p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <p>© 2026 Side Quest · Web Design Course Project</p>
+    <p class="small">Game titles and images belong to their owners.</p>
+  </footer>
+
+  <script src="js/comments.js"></script>
+</body>
+</html>
